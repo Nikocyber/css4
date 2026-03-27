@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="image/youtube.png" type="image/x-icon">
+    <title>YouTube </title>
+    <style>
+        :root {
+            --bg-color: #f9f9f9;
+            --header-bg: white;
+            --text-color: #0f0f0f;
+            --card-bg: white;
+            --input-bg: #f1f1f1;
+            --yt-red: #FF0033;
+        }
+
+        /* Qara Rejim Rəngləri */
+        .dark-mode {
+            --bg-color: #0f0f0f;
+            --header-bg: #0f0f0f;
+            --text-color: #ffffff;
+            --card-bg: #1e1e1e;
+            --input-bg: #313131;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+            transition: 0.3s;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding: 20px;
+        }
+
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--header-bg);
+            padding: 10px 30px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .active {
+            background: #e5e5e5;
+            font-weight: bold;
+        }
+
+        .logo-group {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .yt-red-box {
+            width: 40px;
+            height: 28px;
+            background-color: var(--yt-red);
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .white-triangle {
+            width: 0;
+            height: 0;
+            border-top: 6px solid transparent;
+            border-bottom: 6px solid transparent;
+            border-left: 10px solid white;
+            margin-left: 2px;
+        }
+
+        .yt-brand-text {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--text-color);
+            margin-left: 8px;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: var(--input-bg);
+            border-radius: 20px;
+            padding: 5px 15px;
+            width: 40%;
+        }
+
+        .search-bar input {
+            background: transparent;
+            border: none;
+            outline: none;
+            width: 100%;
+            color: var(--text-color);
+            padding: 5px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .mode-toggle {
+            background: #555;
+            color: white;
+        }
+
+        .sub-btn {
+            background: var(--yt-red);
+            color: white;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 40px auto;
+            margin-right: 5px;
+
+        }
+
+        .video-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+
+        }
+
+        .iframe-wrap {
+            position: relative;
+            padding-bottom: 60%;
+            height: 0;
+
+        }
+
+        .iframe-wrap video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .info {
+            padding: 12px;
+        }
+
+        .v-title {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .v-meta {
+            font-size: 13px;
+            color: #aaa;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="#" class="logo-group">
+            <div class="yt-red-box">
+                <div class="white-triangle"></div>
+            </div>
+            <span class="yt-brand-text">YouTube</span>
+        </a>
+
+        <div class="search-bar">
+            <input type="text" placeholder="Axtarış edin...">
+        </div>
+
+        <div class="controls">
+            <button class="btn mode-toggle" onclick="toggleMode()">Rejimi Dəyiş</button>
+            <button class="btn sub-btn">Abunə ol</button>
+        </div>
+
+    </header>
+    <main class="video-grid">
+        <div class="video-card">
+            <div class="iframe-wrap"><video src="video/Clean Bandit - MAMA ( ft. Ellie Goulding) Kertscher Remix .mp4"
+                    width="390px" controls></video></div>
+            <div class="info">
+                <p class="v-title">Clean Bandit - MAMA ( ft. Ellie Goulding) Kertscher Remix | LIMMA
+                <p>
+                <p class="v-meta">83 mln baxış • 6 il once</p>
+            </div>
+        </div>
+        <div class="video-card">
+            <div class="iframe-wrap"><video src="video/Crazy Frog - Axel F (Official Video).mp4" width="390px"
+                    controls></video></div>
+            <div class="info">
+                <p class="v-title">Crazy Frog - Axel F (Official Video)</p>
+                <p class="v-meta">500K baxış • 12 gün əvvəl</p>
+            </div>
+        </div>
+        <div class="video-card">
+            <div class="iframe-wrap"><video src="video/Ceza - Türk Marşı (Turkish March) (Official Music Video).mp4"
+                    width="390px" controls></video></div>
+            <div class="info">
+                <p class="v-title">Ceza - Türk Marşı (Turkish March) (Official Music Video)</p>
+                <p class="v-meta">36 mln baxış • 12 il once</p>
+            </div>
+        </div>
+        <div class="video-card">
+            <div class="iframe-wrap"><video src="video/Dj Bountyhunter - Woops - Slowed + Reverb _ Car Music.mp4"
+                    width="390px" controls></video></div>
+            <div class="info">
+                <p class="v-title">Bountyhunter - Woops - Slowed + Reverb _ Car Music</p>
+                <p class="v-meta">9.7 mln baxış • 7 ay əvvəl</p>
+            </div>
+        </div>
+        <div class="video-card">
+            <div class="iframe-wrap"><video src="video/Coffin Dance (Official Music Video HD).mp4" width="390px"
+                    controls></video></div>
+            <div class="info">
+                <p class="v-title">Coffin Dance (Official Music Video HD)</p>
+                <p class="v-meta">1M baxış • 2 ay əvvəl</p>
+            </div>
+        </div>
+        <div class="video-card">
+            <div class="iframe-wrap"><video
+                    src="video/Zhonti feat. NN-Beka - ЗЫН ЗЫН (Полная версия by JKS) ZYN ZYN.mp4" width="390px"
+                    controls></video></div>
+            <div class="info">
+                <p class="v-title">Zhonti feat. NN-Beka - ЗЫН ЗЫН (Полная версия by JKS) ZYN ZYN</p>
+                <p class="v-meta">500K baxış • 12 gün əvvəl</p>
+            </div>
+        </div>
+        <div class="video-card">
+            <div class="iframe-wrap"><video src="video/Farkhad - Lada (Official Music Video) (1).mp4" width="390px"
+                    controls></video></div>
+            <div class="info">
+                <p class="v-title">Farkhad - Lada (Official Music Video)</p>
+                <p class="v-meta">1M baxış • 2 ay əvvəl</p>
+            </div>
+        </div>
+        <div class="video-card">
+            <div class="iframe-wrap"><video src="video/Aslixan - Sevgidən Yazmayıblar.mp4" width="390px"
+                    controls></video></div>
+            <div class="info">
+                <p class="v-title">Aslixan - Sevgidən Yazmayıblar</p>
+                <p class="v-meta">500K baxış • 12 gün əvvəl</p>
+            </div>
+        </div>
+        <div class="video-card">
+            <div class="iframe-wrap"><video src="video/Azerbaycan Özel Kuvvetleri - Menem Türk.mp4" width="390px"
+                    controls></video></div>
+            <div class="info">
+                <p class="v-title">Azerbaycan Özel Kuvvetleri - Menem Türk</p>
+                <p class="v-meta">1M baxış • 2 ay əvvəl</p>
+            </div>
+
+        </div>
+        <div class="video-card">
+            <div class="iframe-wrap"><video src="video/Epi - 120.mp4" width="390px"
+                    controls></video></div>
+            <div class="info">
+                <p class="v-title">/Epi - 120</p>
+                <p class="v-meta">500K baxış • 12 gün əvvəl</p>
+            </div>
+        </div>
+        <div class="video-card">
+            <div class="iframe-wrap"><video src="video/Hiss — Karma.mp4"
+                    width="390px" controls></video></div>
+            <div class="info">
+                <p class="v-title">Hiss — Karma</p>
+                <p class="v-meta">36 mln baxış • 12 il once</p>
+            </div>
+        </div>
+        <div class="video-card">
+            <div class="iframe-wrap"><video src="video/Epi — #BirGünPrezidentOlsam.mp4"
+                    width="390px" controls></video></div>
+            <div class="info">
+                <p class="v-title">Epi — #BirGünPrezidentOlsam</p>
+                <p class="v-meta">9.7 mln baxış • 7 ay əvvəl</p>
+            </div>
+        </div>
+        <div class="video-card">
+            <div class="iframe-wrap"><video src="video/Aslixan - Bezdim (Official Video) (Prod. by VOOBAX).mp4" width="390px"
+                    controls></video></div>
+            <div class="info">
+                <p class="v-title">Aslixan - Bezdim (Official Video) (Prod. by VOOBAX)</p>
+                <p class="v-meta">1M baxış • 2 ay əvvəl</p>
+            </div>
+        </div>
+        <div class="video-card">
+            <div class="iframe-wrap"><video
+                    src="video/Aslixan x Nadir Rustamli & Yana Mary - Unuduram.mp4" width="390px"
+                    controls></video></div>
+            <div class="info">
+                <p class="v-title">Aslixan x Nadir Rustamli & Yana Mary - Unuduram.</p>
+                <p class="v-meta">500K baxış • 12 gün əvvəl</p>
+            </div>
+        </div>
+        <div class="video-card">
+            <div class="iframe-wrap"><video src="video/Bayram Kürdəxanlı & MegaBeatsZ - Onnan Ona Remix.mp4" width="390px"
+                    controls></video></div>
+            <div class="info">
+                <p class="v-title">Bayram Kürdəxanlı & MegaBeatsZ - Onnan Ona Remix</p>
+                <p class="v-meta">1M baxış • 2 ay əvvəl</p>
+            </div>
+        </div>
+        <div class="video-card">
+            <div class="iframe-wrap"><video src="video/MegaBeatsZ - Hər axşam Meyxana Remix.mp4" width="390px"
+                    controls></video></div>
+            <div class="info">
+                <p class="v-title">MegaBeatsZ - Hər axşam Meyxana Remix</p>
+                <p class="v-meta">500K baxış • 12 gün əvvəl</p>
+            </div>
+        </div>
+        <div class="video-card">
+            <div class="iframe-wrap"><video src="video/Eyyub Yaqubov & MegaBeatsZ - Ağabala Çaykovski Remix.mp4" width="390px"
+                    controls></video></div>
+            <div class="info">
+                <p class="v-title">Eyyub Yaqubov & MegaBeatsZ - Ağabala Çaykovski Remix</p>
+                <p class="v-meta">1M baxış • 2 ay əvvəl</p>
+            </div>
+
+        </div>
+        <div class="video-card">
+            <div class="iframe-wrap"><video src="video/Ogryzek - AURA (super slowed + reverb).mp4" width="390px"
+                    controls></video></div>
+            <div class="info">
+                <p class="v-title">Ogryzek - AURA (super slowed + reverb)</p>
+                <p class="v-meta">500K baxış • 12 gün əvvəl</p>
+            </div>
+        </div>
+    
+        </div>
+    </main>
+
+    <script>
+        // Qara rejim keçid funksiyası
+        function toggleMode() {
+            document.body.classList.toggle('dark-mode');
+        }
+    </script>
+
+</body>
+
+</html>
